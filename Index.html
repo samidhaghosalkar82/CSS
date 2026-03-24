@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Voting System</title>
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 24px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== LOGIN ===== */
+#login {
+    max-width: 400px;
+    margin: auto;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #162d6b;
+}
+
+/* ===== CANDIDATES ===== */
+.candidate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.vote-btn {
+    background: green;
+}
+
+.vote-btn:hover {
+    background: darkgreen;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.error {
+    color: red;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Online Voting System</header>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="login">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+        <p id="loginMsg" class="error"></p>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" style="display:none;">
+        <h2>Vote Your Candidate</h2>
+
+        <div class="candidate">
+            <span>Candidate A</span>
+            <button class="vote-btn" onclick="vote('A')">Vote</button>
+        </div>
+
+        <div class="candidate">
+            <span>Candidate B</span>
+            <button class="vote-btn" onclick="vote('B')">Vote</button>
+        </div>
+
+        <div class="candidate">
+            <span>Candidate C</span>
+            <button class="vote-btn" onclick="vote('C')">Vote</button>
+        </div>
+
+        <p id="voteMsg" class="success"></p>
+    </div>
+
+</div>
+
+<script>
+
+/* ===== LOGIN FUNCTION ===== */
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        document.getElementById("loginMsg").innerText = "Invalid Username or Password";
+    }
+}
+
+/* ===== VOTE FUNCTION ===== */
+function vote(candidate) {
+
+    if(localStorage.getItem("voted")) {
+        document.getElementById("voteMsg").innerText = "You have already voted!";
+        return;
+    }
+
+    localStorage.setItem("voted", "true");
+
+    document.getElementById("voteMsg").innerText =
+        "Vote submitted successfully for Candidate " + candidate;
+}
+
+</script>
+
+</body>
+</html>
